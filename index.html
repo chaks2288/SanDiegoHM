@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karen · Rock 'n' Roll San Diego 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --cream: #ede9e1;
+    --accent: #e85c2c;
+    --accent2: #f5a623;
+    --accent3: #3b82f6;
+    --gray: #6b6860;
+    --gray-light: #d4d0c8;
+    --card-bg: #ffffff;
+    --section-pad: 5rem 1.5rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .75rem 1.5rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: .08em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 3rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(232,92,44,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(59,130,246,0.12) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    color: var(--accent);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border: 1px solid var(--accent);
+    padding: .3rem .8rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 14vw, 10rem);
+    line-height: .92;
+    color: var(--white);
+    position: relative;
+    margin-bottom: .5rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(245,242,237,0.55);
+    font-weight: 300;
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-meta-item {
+    display: flex; flex-direction: column; gap: .2rem;
+  }
+  .hero-meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  .hero-meta-value {
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    color: rgba(255,255,255,0.3);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:.3;transform:scaleY(.5)} }
+
+  /* ── SECTIONS ── */
+  section { padding: var(--section-pad); }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    color: var(--accent);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-light);
+    max-width: 80px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── OBJETIVO ── */
+  .objetivo {
+    background: var(--black);
+    color: var(--white);
+  }
+  .objetivo .section-label::after { background: rgba(255,255,255,0.1); }
+  .objetivo .section-title { color: var(--white); }
+  .objetivo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 2.5rem;
+  }
+  .objetivo-card {
+    background: #111;
+    padding: 2rem 1.5rem;
+  }
+  .objetivo-icon { font-size: 1.8rem; margin-bottom: .75rem; }
+  .objetivo-card h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: .5rem;
+  }
+  .objetivo-card p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  .objetivo-card.accent { background: var(--accent); }
+  .objetivo-card.accent h3 { color: rgba(255,255,255,0.6); }
+  .objetivo-card.accent p { color: var(--white); }
+
+  /* ── PERFIL ELEVACIÓN ── */
+  .perfil { background: var(--cream); }
+  .chart-container {
+    position: relative; width: 100%; height: 280px;
+    margin: 2rem 0;
+  }
+  .perfil-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: .75rem;
+    margin-top: 1.5rem;
+  }
+  .stat-pill {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-pill .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-pill .label {
+    font-size: .72rem;
+    color: var(--gray);
+    margin-top: .25rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .06em;
+  }
+
+  /* ── ANTES ── */
+  .antes { background: var(--white); }
+  .antes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .antes-card {
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .antes-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .antes-card.noche::before { background: #7c3aed; }
+  .antes-card.manana::before { background: var(--accent2); }
+  .antes-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .antes-card ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .antes-card ul li {
+    font-size: .9rem;
+    color: #333;
+    display: flex; align-items: flex-start; gap: .6rem;
+    line-height: 1.4;
+  }
+  .antes-card ul li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: .05rem;
+  }
+
+  /* ── BLOQUES ── */
+  .bloques { background: var(--black); color: var(--white); }
+  .bloques .section-title { color: var(--white); }
+  .bloques .section-label::after { background: rgba(255,255,255,0.1); }
+  .bloques-intro {
+    color: rgba(255,255,255,0.5);
+    font-size: .95rem;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+  .bloque {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 2.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    cursor: pointer;
+  }
+  .bloque:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .bloque-left {}
+  .bloque-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba(255,255,255,0.06);
+    margin-bottom: .5rem;
+  }
+  .bloque-km {
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    margin-bottom: .5rem;
+  }
+  .bloque-1 .bloque-km { color: #4ade80; }
+  .bloque-2 .bloque-km { color: var(--accent2); }
+  .bloque-3 .bloque-km { color: var(--accent); }
+  .bloque-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .bloque-right {}
+  .rpe-bar {
+    display: flex; align-items: center; gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+  .rpe-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+  .rpe-track {
+    flex: 1; height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    position: relative;
+  }
+  .rpe-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    border-radius: 2px;
+    transition: width .6s ease;
+  }
+  .rpe-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+  .bloque-1 .rpe-fill { background: #4ade80; }
+  .bloque-2 .rpe-fill { background: var(--accent2); }
+  .bloque-3 .rpe-fill { background: var(--accent); }
+  .bloque-1 .rpe-value { color: #4ade80; }
+  .bloque-2 .rpe-value { color: var(--accent2); }
+  .bloque-3 .rpe-value { color: var(--accent); }
+
+  .bloque-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .bloque-body {
+    color: rgba(255,255,255,0.65);
+    font-size: .92rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .bloque-tags {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-bottom: 1.25rem;
+  }
+  .tag {
+    font-size: .75rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.5);
+    padding: .25rem .7rem;
+    border-radius: 99px;
+    font-family: 'DM Mono', monospace;
+  }
+  .bloque-plan {
+    background: rgba(255,255,255,0.04);
+    border-left: 2px solid;
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .bloque-1 .bloque-plan { border-color: #4ade80; }
+  .bloque-2 .bloque-plan { border-color: var(--accent2); }
+  .bloque-3 .bloque-plan { border-color: var(--accent); }
+  .bloque-plan p {
+    font-size: .88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+  }
+  .bloque-plan strong { color: var(--white); font-weight: 500; }
+
+  /* ── DURANTE ── */
+  .durante { background: var(--cream); }
+  .durante-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .durante-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid var(--gray-light);
+  }
+  .durante-card .icon { font-size: 1.5rem; margin-bottom: .75rem; }
+  .durante-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+  .durante-card p, .durante-card ul { font-size: .88rem; color: #444; line-height: 1.6; }
+  .durante-card ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+  .durante-card ul li::before { content: '· '; color: var(--accent); font-weight: 700; }
+
+  /* ── RPE GUÍA ── */
+  .rpe-guia { background: var(--white); }
+  .rpe-table { margin-top: 2rem; }
+  .rpe-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .rpe-row:last-child { border-bottom: none; }
+  .rpe-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    text-align: center;
+  }
+  .rpe-desc { font-size: .9rem; color: #333; }
+  .rpe-accion { font-size: .85rem; color: var(--gray); font-style: italic; }
+
+  /* ── SEGURIDAD ── */
+  .seguridad { background: #1a0a05; color: var(--white); }
+  .seguridad .section-label::after { background: rgba(255,255,255,0.1); }
+  .seguridad .section-title { color: var(--white); }
+  .flags {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .flag-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .flag-card .flag-icon { font-size: 1.5rem; margin-bottom: .75rem; }
+  .flag-card h3 { font-size: .95rem; font-weight: 600; margin-bottom: .5rem; color: var(--white); }
+  .flag-card p { font-size: .85rem; color: rgba(255,255,255,0.55); line-height: 1.55; }
+
+  /* ── DESPUÉS ── */
+  .despues { background: var(--white); }
+  .timeline {
+    margin-top: 2.5rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent3), #4ade80);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-dot {
+    position: absolute; left: -2.55rem; top: .3rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-time {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    color: var(--accent);
+    letter-spacing: .08em;
+    margin-bottom: .3rem;
+  }
+  .timeline-title { font-weight: 700; font-size: 1rem; margin-bottom: .3rem; }
+  .timeline-body { font-size: .88rem; color: var(--gray); line-height: 1.55; }
+
+  /* ── CHECKLIST ── */
+  .checklist-section { background: var(--cream); }
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: .6rem;
+    margin-top: 2rem;
+  }
+  .check-item {
+    display: flex; align-items: flex-start; gap: .75rem;
+    background: var(--white);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    border: 1px solid var(--gray-light);
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+  .check-item:hover { border-color: var(--accent); }
+  .check-item.done {
+    opacity: .5;
+    text-decoration: line-through;
+  }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--gray-light);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+    margin-top: .1rem;
+  }
+  .check-item.done .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-size: .7rem;
+  }
+  .check-text { font-size: .88rem; line-height: 1.45; }
+  .check-cat {
+    font-size: .65rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--gray);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: .2rem;
+  }
+
+  /* ── MANTRA ── */
+  .mantra-section {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 6rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .mantra-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(232,92,44,0.15) 0%, transparent 70%);
+  }
+  .mantra-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .mantra-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 7vw, 5rem);
+    line-height: 1.05;
+    color: var(--white);
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .mantra-sub {
+    color: rgba(255,255,255,0.4);
+    font-size: .95rem;
+    font-weight: 300;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .08em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .bloque {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .bloque-num { font-size: 3rem; }
+    .nav-links { display: none; }
+    .rpe-row { grid-template-columns: 50px 1fr; }
+    .rpe-accion { display: none; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Karen · SD 2026</div>
+  <ul class="nav-links">
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#ruta">La ruta</a></li>
+    <li><a href="#antes">Antes</a></li>
+    <li><a href="#bloques">Estrategia</a></li>
+    <li><a href="#despues">Después</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Rock 'n' Roll San Diego · 31 Mayo 2026</div>
+  <h1>MI PRIMER<br><span>MEDIO</span></h1>
+  <p class="hero-sub">Tu guía personal para el medio maratón · 21.1 km de pura experiencia</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Salida</span>
+      <span class="hero-meta-value">6:15 AM</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Lugar</span>
+      <span class="hero-meta-value">6th Ave & Quince St</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Distancia</span>
+      <span class="hero-meta-value">21.1 km</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Método</span>
+      <span class="hero-meta-value">RPE · Sin mirar el ritmo</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- OBJETIVO -->
+<section class="objetivo" id="objetivo">
+  <div class="section-label">El plan</div>
+  <div class="section-title">Objetivo del día</div>
+  <div class="objetivo-grid fade-in">
+    <div class="objetivo-card accent">
+      <div class="objetivo-icon">🏅</div>
+      <h3>Objetivo principal</h3>
+      <p>Terminar fuerte, sana y disfrutar la experiencia</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">📊</div>
+      <h3>Métrica clave</h3>
+      <p>Escala de esfuerzo RPE del 1 al 10</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">🚫</div>
+      <h3>Regla de oro</h3>
+      <p>Prohibido mirar el ritmo en el reloj</p>
+    </div>
+    <div class="objetivo-card">
+      <div class="objetivo-icon">⌚</div>
+      <h3>Configura tu reloj</h3>
+      <p>Muestra solo: Tiempo Total + Distancia. Oculta el pace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERFIL RUTA -->
+<section class="perfil" id="ruta">
+  <div class="section-label" style="justify-content:center;">El terreno</div>
+  <div class="section-title" style="text-align:center;">¿Es plano? No.<br>¿Importa? Tampoco.</div>
+  <p style="color:var(--gray); margin:0 auto 1rem; text-align:center; max-width:800px;">La ruta sube durante las primeras 5 millas hasta alcanzar el punto más alto, se mantiene en meseta ondulada hasta la milla 9, y luego baja pronunciado casi sin parar hasta la meta. El balance neto es a tu favor.</p>
+  <div class="fade-in" style="width:100%; margin:2rem auto; border-radius:12px; overflow:hidden; display:flex; justify-content:center;">
+    <div class="strava-embed-placeholder" data-embed-type="route" data-embed-id="3494941826968039668" data-style="standard" data-map-hash="11.31/32.7447/-117.138" data-from-embed="true" data-token="AvwHWeQqAuATM-JA_ZpltuUT5CwRY-wywdy-pS06j-Q" style="width:100%;"></div>
+    <script src="https://strava-embeds.com/embed.js"></script>
+  </div>
+  <div class="perfil-stats fade-in">
+    <div class="stat-pill">
+      <div class="num">13.1</div>
+      <div class="label">Millas totales</div>
+    </div>
+    <div class="stat-pill">
+      <div class="num">288 ft</div>
+      <div class="label">Elevación salida</div>
+    </div>
+    <div class="stat-pill">
+      <div class="num">588 ft</div>
+      <div class="label">Ganancia total</div>
+    </div>
+    <div class="stat-pill">
+      <div class="num">54 ft</div>
+      <div class="label">Elevación meta</div>
+    </div>
+    <div class="stat-pill">
+      <div class="num">Mi 5</div>
+      <div class="label">Pico máximo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES -->
+<section class="antes" id="antes">
+  <div class="section-label">Preparación</div>
+  <div class="section-title">Antes de la carrera</div>
+  <div class="antes-grid fade-in">
+    <div class="antes-card noche">
+      <h3>🌙 La noche anterior</h3>
+      <ul>
+        <li>Cena alta en carbohidratos y baja en fibra: pasta, arroz, pan</li>
+        <li>Nada nuevo en la dieta — come lo que tu cuerpo ya conoce</li>
+        <li>Hidrádate bien durante todo el día, no solo en la cena</li>
+        <li>Prepara tu ropa y accesorios desde esta noche</li>
+        <li>Coloca el chip y el número en la ropa</li>
+        <li>Duerme lo que puedas — el nerviosismo es normal y no afecta el rendimiento</li>
+        <li>Alarma con tiempo suficiente para no salir corriendo al correr</li>
+      </ul>
+    </div>
+    <div class="antes-card manana">
+      <h3>🌅 Mañana de carrera</h3>
+      <ul>
+        <li>Desayuna 2–3 horas antes de la salida con lo que ya entrenaste</li>
+        <li>500 ml de agua al despertar</li>
+        <li>Llega al corral con 30 minutos mínimo de anticipación</li>
+        <li>Calentamiento: 5–10 min de caminata + movilidad articular suave</li>
+        <li><strong>Configura el reloj ahora:</strong> Tiempo Total + Distancia, oculta el pace</li>
+        <li>Ubica los baños antes de entrar al corral</li>
+        <li>Respira profundo, sonríe — estás lista</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUES ESTRATEGIA -->
+<section class="bloques" id="bloques">
+  <div class="section-label">La estrategia</div>
+  <div class="section-title">3 bloques.<br>Una carrera.</div>
+  <p class="bloques-intro">Todo lo que necesitas recordar el día de la carrera. Simple, claro, ejecutable.</p>
+
+  <!-- BLOQUE 1 -->
+  <div class="bloque bloque-1 fade-in">
+    <div class="bloque-left">
+      <div class="bloque-num">01</div>
+      <div class="bloque-km">🧱 MILLA 0 → 4</div>
+      <div class="bloque-name">Paseo en el Parque</div>
+    </div>
+    <div class="bloque-right">
+      <div class="rpe-bar">
+        <span class="rpe-label">RPE</span>
+        <div class="rpe-track"><div class="rpe-fill" style="width:57%"></div></div>
+        <span class="rpe-value">5–6 / 10</span>
+      </div>
+      <div class="bloque-section-title">Terreno</div>
+      <div class="bloque-body">Subida constante desde los 288 ft de salida hasta alcanzar el punto más alto ~404 ft alrededor de la milla 5. La adrenalina del inicio oculta el esfuerzo real de esta subida.</div>
+      <div class="bloque-tags">
+        <span class="tag">conversación fluida</span>
+        <span class="tag">respiración nasal</span>
+        <span class="tag">sube sin prisa</span>
+      </div>
+      <div class="bloque-section-title">Sensación corporal</div>
+      <div class="bloque-body">Puedes mantener una conversación completa sin cortarte el aliento. La respiración entra y sale suave, por nariz o muy suave por boca.</div>
+      <div class="bloque-plan">
+        <p>La emoción y la gente te van a empujar a ir más rápido. <strong>Tu única misión aquí es frenarte.</strong> Siente que vas "demasiado lento". Si mucha gente te rebasa, déjalos ir con una sonrisa — la gran mayoría se va a cansar porque están subiendo muy rápido. <strong>Cuida tus piernas, están construyendo el resto de la carrera.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2 -->
+  <div class="bloque bloque-2 fade-in">
+    <div class="bloque-left">
+      <div class="bloque-num">02</div>
+      <div class="bloque-km">🌊 MILLA 4 → 9</div>
+      <div class="bloque-name">Encontrando el Ritmo</div>
+    </div>
+    <div class="bloque-right">
+      <div class="rpe-bar">
+        <span class="rpe-label">RPE</span>
+        <div class="rpe-track"><div class="rpe-fill" style="width:70%"></div></div>
+        <span class="rpe-value">6.5–7 / 10</span>
+      </div>
+      <div class="bloque-section-title">Terreno</div>
+      <div class="bloque-body">Ya llegaste al pico. La ruta se mantiene en una meseta ondulada entre 350–404 ft — ligeras subidas y bajadas muy controlables. Es la zona más "amigable" del recorrido.</div>
+      <div class="bloque-tags">
+        <span class="tag">frases cortas</span>
+        <span class="tag">en control</span>
+        <span class="tag">cruise control</span>
+      </div>
+      <div class="bloque-section-title">Sensación corporal</div>
+      <div class="bloque-body">El esfuerzo ya se siente. Respiración más profunda y rítmica pero en total control. Puedes decir frases cortas, pero ya no contar una historia completa.</div>
+      <div class="bloque-plan">
+        <p><strong>Ya pasaste la parte más difícil y tus piernas están frescas.</strong> Simplemente déjate llevar por el terreno. Sube suave y suelta las piernas en las bajadas. Milla 7.5: un ligero descenso te da un respiro — aprovéchalo. <strong>Postura erguida, hombros relajados, disfruta la música y las porras.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3 -->
+  <div class="bloque bloque-3 fade-in">
+    <div class="bloque-left">
+      <div class="bloque-num">03</div>
+      <div class="bloque-km">🔥 MILLA 9 → META</div>
+      <div class="bloque-name">Aterrizaje Feliz</div>
+    </div>
+    <div class="bloque-right">
+      <div class="rpe-bar">
+        <span class="rpe-label">RPE</span>
+        <div class="rpe-track"><div class="rpe-fill" style="width:82%"></div></div>
+        <span class="rpe-value">7.5–8.5 / 10</span>
+      </div>
+      <div class="bloque-section-title">Terreno</div>
+      <div class="bloque-body">La bajada más pronunciada de toda la ruta. Desciendes desde ~350 ft hasta 54 ft en la meta. La gravedad trabaja para ti — es tu recompensa por haber sido inteligente en las primeras millas.</div>
+      <div class="bloque-tags">
+        <span class="tag">trabajando duro</span>
+        <span class="tag">brazos activos</span>
+        <span class="tag">meta en la bolsa</span>
+      </div>
+      <div class="bloque-section-title">Sensación corporal</div>
+      <div class="bloque-body">Estás trabajando duro. Respiración agitada pero constante. <strong>Ya tienes el objetivo en la bolsa</strong> — tu cuerpo sabe lo que tiene que hacer.</div>
+      <div class="bloque-plan">
+        <p><strong>¡Hora de divertirse!</strong> La gravedad te ayuda a bajar hacia el centro de la ciudad. Deja que tus piernas giren rápido, pero evita pasos muy largos para no lastimar las rodillas. Usa el braceo para impulsarte. Milla 12.5: ya casi — plano final hacia la meta. <strong>Cruza con los brazos en alto.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DURANTE: NUTRICIÓN -->
+<section class="durante" id="nutricion">
+  <div class="section-label">Durante la carrera</div>
+  <div class="section-title">Nutrición e<br>Hidratación</div>
+  <div class="durante-grid fade-in">
+    <div class="durante-card">
+      <div class="icon">💧</div>
+      <h3>Agua</h3>
+      <p>Toma en <strong>cada abastecimiento</strong> sin esperar a tener sed. Pequeños sorbos son suficientes — no necesitas tomar todo el vaso.</p>
+    </div>
+    <div class="durante-card">
+      <div class="icon">⚡</div>
+      <h3>Primer gel</h3>
+      <p>Alrededor de la <strong>milla 4–5</strong>, justo antes de llegar a la cima. Tómalo con agua, nunca en seco. Solo usa geles que ya hayas entrenado.</p>
+    </div>
+    <div class="durante-card">
+      <div class="icon">🔋</div>
+      <h3>Segundo gel</h3>
+      <p>Si llevas, alrededor de la <strong>milla 8–9</strong>, al inicio del bloque final. Te dará energía para el aterrizaje feliz.</p>
+    </div>
+    <div class="durante-card">
+      <div class="icon">🚨</div>
+      <h3>Regla de oro</h3>
+      <p><strong>Nada nuevo el día de carrera.</strong> Ni gel, ni bebida, ni alimento que no hayas probado antes en tus entrenos.</p>
+    </div>
+    <div class="durante-card">
+      <div class="icon">🏃</div>
+      <h3>Isotónica</h3>
+      <p>Disponible en algunos puntos del recorrido. Si la tomas, alterna con agua para no sobresaturar el estómago.</p>
+    </div>
+    <div class="durante-card">
+      <div class="icon">⚠️</div>
+      <h3>Señales de alerta</h3>
+      <ul>
+        <li>Boca muy seca o mareo</li>
+        <li>Orina oscura (si vas al baño)</li>
+        <li>Calambres persistentes</li>
+        <li>Visión borrosa o náusea</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RPE GUÍA -->
+<section class="rpe-guia">
+  <div class="section-label">Tu brújula</div>
+  <div class="section-title">La escala RPE</div>
+  <p style="color:var(--gray); margin-bottom:.5rem;">Olvida el reloj. Esto es lo único que necesitas saber.</p>
+  <div class="rpe-table fade-in">
+    <div class="rpe-row">
+      <div class="rpe-number" style="color:#4ade80">5–6</div>
+      <div class="rpe-desc">Puedes mantener una conversación completa. Respiración suave por nariz.</div>
+      <div class="rpe-accion">→ Bloque 1: vas perfecto</div>
+    </div>
+    <div class="rpe-row">
+      <div class="rpe-number" style="color:var(--accent2)">6.5–7</div>
+      <div class="rpe-desc">Puedes decir frases cortas. Ya no puedes contar una historia completa.</div>
+      <div class="rpe-accion">→ Bloque 2: en zona</div>
+    </div>
+    <div class="rpe-row">
+      <div class="rpe-number" style="color:var(--accent)">7.5–8.5</div>
+      <div class="rpe-desc">Trabajando duro. Respiración agitada pero constante y controlada.</div>
+      <div class="rpe-accion">→ Bloque 3: dale todo</div>
+    </div>
+    <div class="rpe-row">
+      <div class="rpe-number" style="color:#ef4444">9–10</div>
+      <div class="rpe-desc">Sin aliento. No puedes hablar. Sientes que no puedes más.</div>
+      <div class="rpe-accion">→ Frena o camina. Sin culpa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDERAS DE SEGURIDAD -->
+<section class="seguridad">
+  <div class="section-label">Del coach</div>
+  <div class="section-title">Banderas de<br>Seguridad</div>
+  <div class="flags fade-in">
+    <div class="flag-card">
+      <div class="flag-icon">⌚</div>
+      <h3>Reloj en modo seguro</h3>
+      <p>Configura la pantalla para mostrar solo Tiempo Total y Distancia. Ver que vas "lenta" en la subida genera ansiedad innecesaria — y es información que no sirve de nada aquí.</p>
+    </div>
+    <div class="flag-card">
+      <div class="flag-icon">💪</div>
+      <h3>Tu cuerpo está listo</h3>
+      <p>Tu distancia máxima previa es 20 km. Tu cuerpo está perfectamente adaptado al impacto de 13.1 millas. La diferencia está solo en la cabeza.</p>
+    </div>
+    <div class="flag-card">
+      <div class="flag-icon">🌡️</div>
+      <h3>El calor puede sorprender</h3>
+      <p>Aunque es temprano, el sol de San Diego ya pega. Protección solar, gorra y lentes son tus aliados. Hidrádate aunque no tengas sed.</p>
+    </div>
+    <div class="flag-card">
+      <div class="flag-icon">🏥</div>
+      <h3>Señales para parar</h3>
+      <p>Si sientes mareo intenso, dolor agudo, náusea fuerte o visión borrosa: para y busca al staff médico. Hay soporte en toda la ruta.</p>
+    </div>
+    <div class="flag-card">
+      <div class="flag-icon">🦵</div>
+      <h3>Bajadas: cuida las rodillas</h3>
+      <p>En las bajadas pronunciadas (milla 9–12), evita pasos muy largos. Deja que las piernas giren rápido con pasos cortos y usa el braceo para controlar la velocidad.</p>
+    </div>
+    <div class="flag-card">
+      <div class="flag-icon">🧠</div>
+      <h3>La regla de oro</h3>
+      <p>Nunca hagas el día de carrera algo que no hayas entrenado antes. Ni gel nuevo, ni zapato nuevo, ni estrategia nueva. Confía en el proceso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESPUÉS -->
+<section class="despues" id="despues">
+  <div class="section-label">Recuperación</div>
+  <div class="section-title">Después de cruzar<br>la meta</div>
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent)"></div>
+      <div class="timeline-time">INMEDIATO</div>
+      <div class="timeline-title">No pares de golpe</div>
+      <div class="timeline-body">Sigue caminando al menos 10 minutos aunque quieras tirarle al suelo. Ayuda a que la sangre regrese del músculo al corazón y reduce el mareo post-esfuerzo.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent2)"></div>
+      <div class="timeline-time">PRIMEROS 15 MIN</div>
+      <div class="timeline-title">Agua e isotónica</div>
+      <div class="timeline-body">Toma agua o bebida isotónica de inmediato para reponer electrolitos. Pequeños sorbos frecuentes, no un litro de golpe.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#4ade80"></div>
+      <div class="timeline-time">PRIMEROS 30–45 MIN</div>
+      <div class="timeline-title">Come algo</div>
+      <div class="timeline-body">Plátano, barra energética, lo que haya disponible en la zona de meta. Tu ventana anabólica está abierta — aprovéchala para iniciar la recuperación.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent3)"></div>
+      <div class="timeline-time">1 HORA DESPUÉS</div>
+      <div class="timeline-title">Estiramiento suave</div>
+      <div class="timeline-body">Cuádriceps, pantorrillas, cadera y glúteos. Sin exagerar — solo lo suficiente para no amanecer "tabla" al día siguiente.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#7c3aed"></div>
+      <div class="timeline-time">24 HORAS</div>
+      <div class="timeline-title">Prioriza proteína + carbohidratos</div>
+      <div class="timeline-body">Una comida con proteína de calidad y carbohidratos complejos acelera la recuperación muscular. Descansa activo: caminata suave, nada de correr.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#4ade80"></div>
+      <div class="timeline-time">2–3 DÍAS</div>
+      <div class="timeline-title">Descanso activo</div>
+      <div class="timeline-body">Caminata suave, nadar, bicicleta muy leve. Nada de correr todavía. Tu cuerpo lo agradecer con una recuperación más rápida y completa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="checklist-section" id="checklist">
+  <div class="section-label">¿Lista, Karen?</div>
+  <div class="section-title">Checklist del atleta</div>
+  <p style="color:var(--gray); margin-bottom:1rem;">Haz clic para marcar cada ítem como listo.</p>
+  <div class="checklist fade-in" id="checklistGrid"></div>
+</section>
+
+<!-- MANTRA -->
+<section class="mantra-section">
+  <div class="mantra-bg"></div>
+  <div class="mantra-label">Del Coach · Para Karen</div>
+  <div class="mantra-text">"Corre con las piernas el primer tercio, con la mente el segundo, y con el corazón hasta la meta."</div>
+  <div class="mantra-sub" style="margin-bottom:2.5rem;">— Notas del Coach</div>
+  <div style="width:40px;height:1px;background:rgba(255,255,255,0.15);margin:0 auto 2.5rem;"></div>
+  <div class="mantra-label">Tu mantra para el día</div>
+  <div class="mantra-text" style="font-size:clamp(1.6rem,5vw,3.5rem); color:rgba(245,242,237,0.85);">"No compito con nadie. Hoy solo disfruto cada milla."</div>
+  <div class="mantra-sub">Karen, tienes todo lo que necesitas para cruzar esa meta feliz. 🏅<br>¡Nos vemos en el arco de llegada!</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Karen · Rock 'n' Roll San Diego 2026 · Estrategia personalizada
+</footer>
+
+<script>
+// ── CHECKLIST ──
+const items = [
+  { cat: 'documentos', text: 'ID oficial + registro de la carrera' },
+  { cat: 'documentos', text: 'Número de corredor colocado en la ropa' },
+  { cat: 'documentos', text: 'Chip de tiempo asegurado en el tenis' },
+  { cat: 'ropa', text: 'Tenis de carrera (los de siempre, sin estrenar)' },
+  { cat: 'ropa', text: 'Outfit de carrera listo desde la noche anterior' },
+  { cat: 'ropa', text: 'Calcetas sin costuras o las de siempre' },
+  { cat: 'ropa', text: 'Gorra o visera para el sol' },
+  { cat: 'ropa', text: 'Ropa de cambio cómoda para después' },
+  { cat: 'nutrición', text: 'Geles o gomitas (los que ya entrenaste)' },
+  { cat: 'nutrición', text: 'Desayuno planeado y preparado' },
+  { cat: 'nutrición', text: 'Electrolitos extra por si acaso' },
+  { cat: 'equipo', text: 'Reloj GPS cargado al 100%' },
+  { cat: 'equipo', text: 'Reloj configurado: solo Tiempo + Distancia' },
+  { cat: 'equipo', text: 'Audífonos cargados (si usas)' },
+  { cat: 'equipo', text: 'Powerbank si llevas teléfono' },
+  { cat: 'extras', text: 'Protector solar aplicado en la mañana' },
+  { cat: 'extras', text: 'Vaselina o antirroce en zonas problemáticas' },
+  { cat: 'extras', text: 'Medicamentos personales si aplica' },
+  { cat: 'extras', text: 'Punto de encuentro acordado post-carrera' },
+  { cat: 'mental', text: 'Releer este plan antes de dormir' },
+  { cat: 'mental', text: 'Mantra memorizado: "No compito con nadie"' },
+];
+
+const grid = document.getElementById('checklistGrid');
+const saved = JSON.parse(localStorage.getItem('karen-checklist') || '{}');
+
+items.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'check-item' + (saved[i] ? ' done' : '');
+  div.innerHTML = `
+    <div class="check-box">${saved[i] ? '✓' : ''}</div>
+    <div class="check-text">
+      <span class="check-cat">${item.cat}</span>
+      ${item.text}
+    </div>`;
+  div.addEventListener('click', () => {
+    div.classList.toggle('done');
+    const isDone = div.classList.contains('done');
+    div.querySelector('.check-box').textContent = isDone ? '✓' : '';
+    saved[i] = isDone;
+    localStorage.setItem('karen-checklist', JSON.stringify(saved));
+  });
+  grid.appendChild(div);
+});
+
+// ── FADE IN ON SCROLL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
